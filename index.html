@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Is Calm ดาวน์โหลดเกม</title>
+<meta name="description" content="เกมใช้ชีวิตช่วงคริสต์มาสที่ค่อย ๆ มีบางอย่างไม่เข้าที่ เล่นคนเดียวบน Windows ภาษาไทยและอังกฤษ 11 บท 12 ฉากจบ">
+<meta property="og:title" content="All Is Calm">
+<meta property="og:description" content="คริสต์มาสในซอยเมเปิล ที่ค่อย ๆ มีบางอย่างไม่เข้าที่">
+<meta property="og:image" content="https://nuea3959-debug.github.io/all-is-calm/menu.jpg">
+<meta name="theme-color" content="#03040f">
+<link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="menu.jpg">
+<style>
+@font-face{font-family:Fell;src:url(IMFellSC.ttf);font-display:swap}
+@font-face{font-family:Plex;src:url(PlexThai-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(PlexThai-Medium.ttf);font-weight:500 700;font-display:swap}
+:root{color-scheme:light;--night:#04050f;--snow:#e9ecee;--ink:#1c2430;--dusk:#2c2438;--glow:#f3c27a;--white:#f6f2ea;--side:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--white);font:17px/1.7 Plex,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid #4f8cff;outline-offset:3px}
+h1,h2,h3,p,ol,dl,dd,figure{margin:0}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.35;font-weight:500}
+h3{font-size:23px;line-height:1.45;font-weight:500}
+.ph{display:inline-block}
+.wrap{padding-inline:var(--side)}
+.in{max-width:1240px;margin-inline:auto}
+
+/* กลางคืน: หน้าแรก */
+.hero{position:relative;isolation:isolate;min-height:min(100svh,940px);display:flex;flex-direction:column;overflow:hidden}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:70% 60%;z-index:-2;filter:brightness(1.2)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04050fcc,#04050f00 58%)}
+#fall{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.drift{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(36px,6vw,92px);fill:var(--snow)}
+nav{display:flex;gap:28px;padding-block:16px;font-size:16px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lead{margin-block:auto;padding-block:24px clamp(90px,12vw,150px);max-width:600px}
+.logo{font:400 clamp(58px,8.6vw,122px)/1 Fell,Georgia,serif;letter-spacing:.02em;white-space:nowrap}
+.lead p{margin-top:22px;font-size:21px}
+.dl{display:inline-flex;align-items:center;gap:16px;margin-top:32px;padding:14px 32px 14px 25px;border-radius:4px;background:var(--glow);color:#2a1804;text-decoration:none;font-size:21px;font-weight:500;line-height:1.4;transition:background .15s,transform .15s}
+.dl:hover{background:#ffdb9f}
+.dl:active{transform:translateY(2px)}
+.dl svg{flex:none;width:28px;height:28px}
+.lead .fact{margin-top:14px;font-size:16px;color:#d3d4df}
+
+/* กลางวัน: ใช้ชีวิต */
+.day{background:var(--snow);color:var(--ink);padding-block:clamp(48px,6vw,88px) clamp(64px,8vw,120px)}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:28px 56px;align-items:center}
+.two p{margin-top:18px;max-width:33em}
+.do{margin-top:clamp(56px,7vw,100px)}
+.grid{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+figcaption{margin-top:10px}
+.two img,.grid img{border-radius:4px}
+
+/* พลบค่ำ */
+.dusk{background:var(--dusk);position:relative}
+.dusk .wide{aspect-ratio:1600/800;max-height:92vh;object-fit:cover;object-position:50% 40%}
+.over{position:relative;margin-top:clamp(-190px,-13vw,-60px);padding-block:clamp(40px,6vw,90px) clamp(56px,7vw,100px);background:linear-gradient(#2c243800,var(--dusk) clamp(60px,11vw,170px))}
+.over .in{display:grid;grid-template-columns:5fr 7fr;gap:28px 56px;align-items:center;padding-top:clamp(20px,6vw,90px)}
+.over p{margin-top:18px;color:#d9cfdc;max-width:32em}
+.over img{border-radius:4px}
+
+/* กลางคืนอีกครั้ง */
+.dark{background:var(--night)}
+.dark .wide{aspect-ratio:1600/860;max-height:96vh;object-fit:cover;object-position:52% 60%;filter:brightness(1.35);-webkit-mask:linear-gradient(#0000,#000 16% 74%,#0000);mask:linear-gradient(#0000,#000 16% 74%,#0000)}
+.dark .in{padding-block:0 clamp(64px,8vw,120px)}
+.dark .row{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px}
+.dark p{color:#b9bccb;max-width:35em}
+.nums{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #2b2e44;padding-top:28px}
+.nums b{display:block;font:500 clamp(48px,6vw,80px)/1.15 Plex,sans-serif;color:var(--glow)}
+
+/* ดาวน์โหลด */
+.get{background:var(--glow);color:#2a1804;padding-block:clamp(60px,8vw,112px)}
+.get .in{display:grid;grid-template-columns:5fr 6fr;gap:44px 72px}
+.get .dl{background:#2a1804;color:#ffe9c6;margin-top:26px}
+.get .dl:hover{background:#4a2d0c}
+.spec{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px}
+.spec dt{font-weight:500}
+ol{padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;position:relative;padding:0 0 24px 62px}
+li+li{border-top:1px solid #b98a45;padding-top:22px}
+li::before{content:counter(s);position:absolute;left:4px;top:auto;font:500 36px/1 Plex,sans-serif}
+li p{margin-top:4px}
+.warn{grid-column:1/-1;border-top:3px solid #2a1804;padding-top:18px}
+
+/* ปุ่ม */
+.keys{background:var(--snow);color:var(--ink);padding-block:clamp(56px,7vw,100px)}
+.keys dl{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+.keys dl div{display:flex;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid #c5ccd2}
+kbd{flex:none;min-width:48px;padding:5px 11px;border-radius:4px;background:var(--ink);color:#fff;font:500 16px/1.5 Plex,sans-serif;text-align:center}
+footer{color:#b9bccb;padding-block:36px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between}
+
+@media(max-width:1000px){.keys dl{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.hero{min-height:min(100svh,780px)}
+.hero>img{object-position:71% 50%}
+.hero::before{background:linear-gradient(#04050f99,#04050f00 30%,#04050f00 42%,#04050fe0 78%)}
+nav{gap:20px}
+.lead{margin-top:auto;margin-bottom:0;padding-bottom:84px}
+.lead p{font-size:18px;margin-top:14px}
+.dl{margin-top:22px}
+.two,.over .in,.dark .row,.get .in{grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:1fr 1fr;gap:22px 14px}
+.dusk .wide,.dark .wide{aspect-ratio:1}
+}
+@media(max-width:480px){.keys dl{grid-template-columns:1fr}.dl{width:100%;justify-content:center;padding-inline:16px;font-size:20px}.nums{gap:12px;font-size:15px}figcaption{font-size:15px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dl{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <img src="menu.jpg" width="1600" height="900" alt="ซอยบ้านไม้กลางหิมะยามค่ำคืน มีชายคนหนึ่งยืนนิ่งใต้เสาไฟหน้าบ้านที่เปิดไฟอยู่">
+  <canvas id="fall" aria-hidden="true"></canvas>
+  <nav aria-label="เมนู"><a href="#game">ตัวเกม</a><a href="#get">วิธีติดตั้ง</a><a href="#keys">ปุ่มควบคุม</a></nav>
+  <div class="lead">
+    <h1 class="logo">All Is Calm</h1>
+    <p><span class="ph">คริสต์มาสในซอยเมเปิล</span> <span class="ph">ที่ค่อย ๆ มีบางอย่างไม่เข้าที่</span></p>
+    <a class="dl" href="https://github.com/nuea3959-debug/all-is-calm/releases/latest/download/AllIsCalm.zip" download><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 3v15M7 12l7 7 7-7M4 25h20"/></svg>ดาวน์โหลดเกม</a>
+    <p class="fact">Windows 64 บิต ขนาด 633 MB</p>
+  </div>
+  <svg class="drift" viewBox="0 0 1440 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58C150 18 300 30 470 56S800 88 960 52 1270 8 1440 40V92H0Z"/></svg>
+</header>
+
+<main>
+<section class="day wrap" id="game"><div class="in">
+  <div class="two">
+    <img src="yard.jpg" width="1600" height="900" alt="ลิลลี่ในเสื้อโค้ตสีเหลืองยืนข้างตุ๊กตาหิมะที่สวมถังไม้ ในสวนหลังบ้านที่มีหิมะ">
+    <div><h2><span class="ph">ปั้นตุ๊กตาหิมะ</span> <span class="ph">แล้วตั้งชื่อให้มันด้วย</span></h2><p>คุณคือแม็กซ์ พี่ชายของลิลลี่ เรื่องเริ่มวันที่ 20 ธันวาคม มีหิมะต้องกวาด มีของต้องซื้อ มีต้นไม้ต้องไปตัดกับพ่อในป่า และมีเพื่อนบ้านห้าหลังรอคุกกี้</p></div>
+  </div>
+  <div class="do">
+    <h2>ทุกอย่างลงมือทำเอง</h2>
+    <div class="grid">
+      <figure><img src="tree.jpg" width="648" height="364" loading="lazy" alt="มือถือลูกบอลสีขาวกำลังจะแขวนบนต้นคริสต์มาส"><figcaption>เลือกกิ่งแล้วแขวนลูกบอลเอง</figcaption></figure>
+      <figure><img src="sled.jpg" width="648" height="364" loading="lazy" alt="นั่งเลื่อนหิมะมองไปที่เสาธงสีเหลือง"><figcaption>เลื่อนหิมะลอดเสาธง</figcaption></figure>
+      <figure><img src="cocoa.jpg" width="648" height="364" loading="lazy" alt="กาน้ำกำลังรินน้ำร้อนลงแก้วในครัว"><figcaption>ต้มน้ำ ชงช็อกโกแลตร้อน</figcaption></figure>
+      <figure><img src="cookies.jpg" width="648" height="364" loading="lazy" alt="ถือกล่องคุกกี้เดินไปตามซอยหิมะ"><figcaption>เดินแจกคุกกี้ทั้งซอย</figcaption></figure>
+      <figure><img src="chicken.jpg" width="648" height="364" loading="lazy" alt="ทาเนยบนไก่ในเตาอบโดยมีลิลลี่ยืนดู"><figcaption>ทาเนยให้ทั่วไก่ก่อนอบ</figcaption></figure>
+      <figure><img src="dog.jpg" width="648" height="364" loading="lazy" alt="หมาบีเกิลยืนอยู่หน้าประตูบ้านเพื่อนบ้าน"><figcaption>แวะลูบบิสกิต หมาข้างบ้าน</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="dusk">
+  <img class="wide" src="front.jpg" width="1600" height="900" loading="lazy" alt="บ้านไม้ติดไฟประดับยามพลบค่ำ มองเห็นต้นคริสต์มาสผ่านหน้าต่าง">
+  <div class="over wrap"><div class="in">
+    <div><h2><span class="ph">24 ธันวาคม</span> <span class="ph">พ่อกับแม่ติดพายุ</span></h2><p>เหลือแค่คุณกับลิลลี่ในบ้านที่ประดับไฟเต็มหลังคา สร้างป้อมผ้าห่ม แกะของขวัญ แล้วจับมือน้องเต้นกลางห้องนั่งเล่นกับเพลงคริสต์มาสที่คุ้นหู</p></div>
+    <img src="room.jpg" width="1600" height="900" loading="lazy" alt="ลิลลี่ยืนหน้าต้นคริสต์มาสในห้องนั่งเล่นที่มีแสงไฟอุ่น">
+  </div></div>
+</section>
+
+<section class="dark">
+  <img class="wide" src="night.jpg" width="1600" height="900" loading="lazy" alt="ห้องนั่งเล่นมืดสนิท มีเงาคนยืนอยู่หลังกระจกประตูหน้าบ้าน">
+  <div class="wrap"><div class="in">
+    <div class="row">
+      <h2><span class="ph">“กวาดหิมะให้ฟรี</span> <span class="ph">ไม่ต้องอยู่บ้านก็ได้”</span></h2>
+      <p>ใบปลิวใบหนึ่งเขียนไว้แบบนั้น รอยเท้าที่มาถึงหน้าต่างก่อนใครตื่น ขีดชอล์กบนตู้จดหมาย เรื่องเล็ก ๆ พวกนี้แม็กซ์จดลงสมุดข้อสงสัยได้ และสิ่งที่คุณสังเกตเห็นมีผลกับตอนจบ เกมนี้ไม่มีผี ไม่มีซานต้า มีแต่คน</p>
+    </div>
+    <div class="nums"><div><b>11</b>บท</div><div><b>14</b>เบาะแส</div><div><b>12</b>ฉากจบ</div></div>
+  </div></div>
+</section>
+
+<section class="get wrap" id="get"><div class="in">
+  <div>
+    <h2><span class="ph">โหลดแล้วเล่นได้เลย</span> <span class="ph">ไม่ต้องติดตั้ง</span></h2>
+    <a class="dl" href="https://github.com/nuea3959-debug/all-is-calm/releases/latest/download/AllIsCalm.zip" download><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 3v15M7 12l7 7 7-7M4 25h20"/></svg>ดาวน์โหลดเกม</a>
+    <dl class="spec"><dt>ไฟล์</dt><dd>zip ขนาด 633 MB</dd><dt>แตกแล้ว</dt><dd>ประมาณ 720 MB</dd><dt>ระบบ</dt><dd>Windows 64 บิต</dd><dt>การ์ดจอ</dt><dd>รองรับ Vulkan หรือ DirectX 12 เกมใช้แรมการ์ดจอราว 2 GB</dd><dt>ภาษา</dt><dd>ไทยและอังกฤษ</dd></dl>
+  </div>
+  <ol>
+    <li><h3>แตกไฟล์ zip ก่อน</h3><p>คลิกขวาที่ไฟล์แล้วเลือก “แยกทั้งหมด” อย่าเปิดเกมจากในไฟล์ zip</p></li>
+    <li><h3>เปิด AllIsCalm.exe</h3><p>ดับเบิลคลิกได้เลย ถ้าเปิดไม่ขึ้น ลองปิดเกมหรือโปรแกรมหนักอื่นก่อน</p></li>
+    <li><h3>ถ้า Windows ขึ้นคำเตือน</h3><p>เกมนี้ไม่ได้เซ็นลายเซ็นดิจิทัล Windows จึงอาจบอกว่าไม่รู้จักผู้เผยแพร่ ถ้าโหลดจากหน้านี้และเชื่อใจผู้ทำ กด “ข้อมูลเพิ่มเติม” แล้ว “เรียกใช้ต่อไป”</p></li>
+  </ol>
+  <p class="warn"><strong>ก่อนเล่น</strong> เกมมีจังหวะตกใจ และฉากคนแปลกหน้าเข้ามาในบ้านที่มีเด็กอยู่</p>
+</div></section>
+
+<section class="keys wrap" id="keys"><div class="in">
+  <h2>ปุ่มควบคุม</h2>
+  <dl>
+    <div><dt><kbd>WASD</kbd></dt><dd>เดิน ใช้เมาส์มอง</dd></div>
+    <div><dt><kbd>Shift</kbd></dt><dd>วิ่ง</dd></div>
+    <div><dt><kbd>Ctrl</kbd></dt><dd>หมอบ</dd></div>
+    <div><dt><kbd>E</kbd></dt><dd>ใช้ของหรือคุย คลิกซ้ายก็ได้</dd></div>
+    <div><dt><kbd>E ค้าง</kbd></dt><dd>ขยับเมาส์เพื่อคน ทา เลื่อย กวาด</dd></div>
+    <div><dt><kbd>1–4</kbd></dt><dd>เลือกคำตอบ</dd></div>
+    <div><dt><kbd>Tab</kbd></dt><dd>สมุดข้อสงสัย</dd></div>
+    <div><dt><kbd>F</kbd></dt><dd>ไฟฉาย</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>พักเกม ตั้งค่า</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="wrap"><div class="in">
+  <p>สร้างโดย Thanawee Soithong (NUEA)</p>
+  <p>ภาพทั้งหมดมาจากในเกม รายชื่อเจ้าของเพลง เสียง โมเดล และฟอนต์อยู่ในไฟล์ที่ดาวน์โหลด</p>
+</div></footer>
+
+<script>
+// ลิงก์ไฟล์เกม: ตอนเอาเว็บขึ้นออนไลน์ ให้เปลี่ยนแค่บรรทัดนี้เป็นลิงก์ที่ฝากไฟล์ zip ไว้
+const DOWNLOAD_URL = "https://github.com/nuea3959-debug/all-is-calm/releases/latest/download/AllIsCalm.zip";
+for (const a of document.querySelectorAll(".dl")) a.href = DOWNLOAD_URL;
+
+// หิมะตกในหน้าแรก หยุดเองเมื่อเลื่อนพ้นหรือเมื่อเครื่องตั้งค่าลดการเคลื่อนไหว
+{
+  const c = document.getElementById("fall"), x = c.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let w = 0, h = 0, on = false, id = 0, last = 0;
+  const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: .7 + Math.random() * 2, p: Math.random() * 6 }));
+  const draw = t => {
+    const d = Math.min((t - last) / 1000, .05); last = t;
+    x.clearRect(0, 0, w, h); x.fillStyle = "#fff";
+    for (const f of flakes) {
+      f.y += d * (.02 + f.r * .022); if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      x.globalAlpha = .25 + f.r * .2; x.beginPath();
+      x.arc(f.x * w + Math.sin(t / 1600 + f.p) * 14, f.y * h, f.r, 0, 7); x.fill();
+    }
+    id = on && !still.matches ? requestAnimationFrame(draw) : 0;
+  };
+  const size = new ResizeObserver(() => { w = c.width = c.clientWidth; h = c.height = c.clientHeight; if (!id) draw(last); });
+  size.observe(c);
+  const seen = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !id) id = requestAnimationFrame(draw); });
+  seen.observe(c);
+}
+</script>
+</body>
+</html>
